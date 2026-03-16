@@ -7,13 +7,17 @@ import PaginaContatti from './PaginaContatti';
 function App() {
   return (
     <BrowserRouter>
-      {/* min-h-screen assicura che il sito occupi tutta l'altezza; relative overflow-x-hidden evita scroll orizzontali fastidiosi su mobile */}
-      <div className="min-h-screen bg-slate-950 text-slate-200 font-sans flex flex-col relative overflow-x-hidden">
+      {/* 1. Usiamo min-h-[100dvh] per gestire correttamente la barra degli indirizzi mobile.
+        2. Rimosso overflow-x-hidden (ora deve essere gestito solo in index.css).
+        3. Aggiunto w-full per garantire che occupi sempre il 100% dello schermo.
+      */}
+      <div className="w-full min-h-[100dvh] bg-slate-950 text-slate-200 font-sans flex flex-col relative">
 
-        {/* --- LUCI DI SFONDO (Ridimensionate per mobile) --- */}
-        <div className="absolute top-[-5%] left-[-10%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-emerald-500/10 rounded-full blur-[80px] md:blur-[120px] pointer-events-none z-0"></div>
-        <div className="absolute bottom-[-5%] right-[-10%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-blue-600/10 rounded-full blur-[80px] md:blur-[120px] pointer-events-none z-0"></div>
-
+        {/* --- LUCI DI SFONDO ISOLATE (Zero doppio scroll!) --- */}
+        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+          <div className="absolute top-[-5%] left-[-10%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-emerald-500/10 rounded-full blur-[60px] md:blur-[120px] transform-gpu"></div>
+          <div className="absolute bottom-[-5%] right-[-10%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-blue-600/10 rounded-full blur-[60px] md:blur-[120px] transform-gpu"></div>
+        </div>
         {/* NAVBAR ADATTABILE */}
         <nav className="w-full bg-slate-950/80 backdrop-blur-xl border-b border-white/5 sticky top-0 z-50">
           <div className="flex flex-col md:flex-row justify-between items-center p-4 md:p-6 max-w-5xl mx-auto gap-4">
@@ -36,12 +40,12 @@ function App() {
         {/* CONTENUTO PAGINE (Padding variabile) */}
         <main className="flex-grow pt-6 md:pt-12 pb-16 md:pb-20 z-10 relative">
           <div className="max-w-5xl mx-auto">
-             <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/esperienze" element={<PaginaEsperienze />} />
-                <Route path="/progetti" element={<PaginaProgetti />} />
-                <Route path="/contatti" element={<PaginaContatti />} />
-             </Routes>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/esperienze" element={<PaginaEsperienze />} />
+              <Route path="/progetti" element={<PaginaProgetti />} />
+              <Route path="/contatti" element={<PaginaContatti />} />
+            </Routes>
           </div>
         </main>
 
